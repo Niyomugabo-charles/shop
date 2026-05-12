@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FashionHub - Select Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .animated-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #000, #008000, #ff8c00, #000);
+            background-size: 400% 400%;
+            animation: colorMix 8s ease infinite;
+            z-index: -1;
+        }
+
+        @keyframes colorMix {
+            0% { background-position: 0% 50%; }
+            25% { background-position: 100% 50%; }
+            50% { background-position: 100% 100%; }
+            75% { background-position: 0% 100%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .start-menu {
+            text-align: center;
+            color: white;
+            padding: 3rem;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            max-width: 600px;
+        }
+
+        .logo {
+            font-size: 4rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #00ff00, #ff8c00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 30px rgba(255, 140, 0, 0.5);
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: #ddd;
+        }
+
+        .menu-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .menu-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            padding: 1.2rem 2rem;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+        }
+
+        .customer-btn {
+            background: linear-gradient(135deg, #00ff00, #00cc00);
+        }
+
+        .customer-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 255, 0, 0.4);
+        }
+
+        .merchant-btn {
+            background: linear-gradient(135deg, #ff8c00, #ff6600);
+        }
+
+        .merchant-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 140, 0, 0.4);
+        }
+
+        .about-btn {
+            background: linear-gradient(135deg, #444, #222);
+        }
+
+        .about-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(100, 100, 100, 0.4);
+        }
+
+        .version {
+            margin-top: 2rem;
+            font-size: 0.85rem;
+            color: #888;
+        }
+
+        @media (max-width: 600px) {
+            .start-menu {
+                padding: 2rem;
+                margin: 1rem;
+            }
+            .logo {
+                font-size: 3rem;
+            }
+            .menu-btn {
+                font-size: 1rem;
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="animated-background"></div>
+
+    <div class="start-menu">
+        <div class="logo">
+            <i class="fas fa-shopping-bag"></i> FashionHub
+        </div>
+        <div class="tagline">Your Premier Fashion Marketplace</div>
+
+        <div class="menu-buttons">
+            <a href="customer.html" class="menu-btn customer-btn">
+                <i class="fas fa-store"></i> Enter as Customer
+            </a>
+            <a href="merchat.html" class="menu-btn merchant-btn">
+                <i class="fas fa-user-tie"></i> Merchant Portal
+            </a>
+            <button class="menu-btn about-btn" onclick="showAbout()">
+                <i class="fas fa-info-circle"></i> About FashionHub
+            </button>
+        </div>
+
+        <div class="version">
+            FashionHub v1.0.0 | Connecting Fashion Lovers with Merchants
+        </div>
+    </div>
+
+    <script>
+        function showAbout() {
+            alert('FashionHub - Your Premier Fashion Marketplace\n\nFeatures:\n- Browse products from multiple merchants\n- Shop with secure payment options\n- Track orders in real-time\n- Merchants can manage products and orders\n\n© 2024 FashionHub. All rights reserved.');
+        }
+
+        // Add subtle particle effect
+        document.addEventListener('DOMContentLoaded', () => {
+            const colors = ['#00ff00', '#ff8c00', '#000'];
+            const body = document.body;
+
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.style.position = 'fixed';
+                particle.style.width = Math.random() * 6 + 2 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.borderRadius = '50%';
+                particle.style.pointerEvents = 'none';
+                particle.style.opacity = Math.random() * 0.5 + 0.2;
+                particle.style.left = Math.random() * 100 + 'vw';
+                particle.style.top = Math.random() * 100 + 'vh';
+                particle.style.zIndex = '-1';
+                particle.style.animation = `float ${Math.random() * 10 + 10}s linear infinite`;
+                body.appendChild(particle);
+            }
+
+            // Add floating animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes float {
+                    0% { transform: translateY(0) rotate(0deg); }
+                    25% { transform: translateY(-20px) rotate(90deg); }
+                    50% { transform: translateY(0) rotate(180deg); }
+                    75% { transform: translateY(20px) rotate(270deg); }
+                    100% { transform: translateY(0) rotate(360deg); }
+                }
+            `;
+            document.head.appendChild(style);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FashionHub - Shop Shoes, Clothing & Accessories</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #000 0%, #120900 25%, #331400 45%, #ff7f00 60%, #220900 75%, #000 100%);
+            color: #fff;
+            background-size: 300% 300%;
+            animation: bodyGlow 18s ease infinite;
+        }
+
+        @keyframes bodyGlow {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #000 0%, #081f00 25%, #00ff00 45%, #ff8c00 65%, #000 100%);
+            background-size: 400% 400%;
+            animation: headerGlow 12s ease infinite;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        @keyframes headerGlow {
+            0% {
+                background-position: 0% 50%;
+            }
+            25% {
+                background-position: 50% 100%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            75% {
+                background-position: 50% 0%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .search-bar {
+            flex: 1;
+            max-width: 400px;
+            position: relative;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 50px;
+            outline: none;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+        }
+
+        .search-bar input:focus {
+            border-color: #667eea;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-icons a {
+            text-decoration: none;
+            color: #333;
+            position: relative;
+            font-size: 1.2rem;
+        }
+
+        .badge {
+            position: absolute;
+            top: -8px;
+            right: -12px;
+            background: #ff6b6b;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 0.7rem;
+            min-width: 18px;
+            text-align: center;
+        }
+
+        /* Category Navigation - Horizontal Scroll */
+        .categories-wrapper {
+            background: white;
+            border-bottom: 1px solid #eee;
+            position: sticky;
+            top: 70px;
+            z-index: 99;
+        }
+
+        .categories-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0.5rem 2rem;
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+            scrollbar-width: thin;
+        }
+
+        .categories-container::-webkit-scrollbar {
+            height: 4px;
+        }
+
+        .category-link {
+            padding: 0.5rem 1.2rem;
+            text-decoration: none;
+            color: #666;
+            font-weight: 500;
+            white-space: nowrap;
+            border-radius: 25px;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .category-link:hover, .category-link.active {
+            background: #667eea;
+            color: white;
+        }
+
+        /* Products Grid - Visual First */
+        .products-container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .product-image-wrapper {
+            position: relative;
+            overflow: hidden;
+            background: #f5f5f5;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.05);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: #ff6b6b;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        .product-wishlist {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: white;
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .product-wishlist:hover {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        .product-info {
+            padding: 1rem;
+        }
+
+        .product-name {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .product-price {
+            color: #667eea;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .product-shop {
+            color: #999;
+            font-size: 0.8rem;
+            margin-top: 0.25rem;
+        }
+
+        .product-rating {
+            color: #ffc107;
+            font-size: 0.8rem;
+            margin-top: 0.25rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background: white;
+            max-width: 900px;
+            margin: 2rem auto;
+            border-radius: 20px;
+            position: relative;
+            animation: slideIn 0.3s;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            font-size: 1.5rem;
+        }
+
+        .close {
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #999;
+            transition: color 0.3s;
+        }
+
+        .close:hover {
+            color: #333;
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        /* Product Detail */
+        .product-detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .detail-image {
+            width: 100%;
+            border-radius: 12px;
+        }
+
+        .merchant-card {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 12px;
+            margin: 1rem 0;
+        }
+
+        .merchant-name {
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .merchant-rating {
+            color: #ffc107;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-row {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .whatsapp-btn, .instagram-btn, .call-btn {
+            flex: 1;
+            padding: 0.6rem;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .whatsapp-btn { background: #25D366; }
+        .instagram-btn { background: #E4405F; }
+        .call-btn { background: #4CAF50; }
+
+        .payment-section {
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            padding: 1rem;
+            border-radius: 12px;
+            margin: 1rem 0;
+        }
+
+        .payment-number {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #667eea;
+            font-family: monospace;
+        }
+
+        .order-status-tracker {
+            display: flex;
+            justify-content: space-between;
+            margin: 1.5rem 0;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+
+        .status-step {
+            text-align: center;
+            flex: 1;
+            position: relative;
+        }
+
+        .status-step.active .status-icon {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .status-step.completed .status-icon {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .status-icon {
+            width: 40px;
+            height: 40px;
+            background: #ddd;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .status-label {
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .report-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 0.5rem;
+            font-size: 0.8rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            width: 100%;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #333;
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            z-index: 3000;
+            animation: slideInRight 0.3s;
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .loading {
+            text-align: center;
+            padding: 3rem;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 768px) {
+            .product-detail-grid {
+                grid-template-columns: 1fr;
+            }
+            .products-container {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+                gap: 1rem;
+                padding: 0 1rem;
+            }
+            .product-image {
+                height: 200px;
+            }
+            .modal-content {
+                margin: 0;
+                border-radius: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="nav-container">
+            <a href="/" class="logo">✨ FASHIONHUB</a>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search products...">
+            </div>
+            <div class="nav-icons">
+                <a href="#" onclick="showOrders()">
+                    <i class="fas fa-history"></i>
+                </a>
+                <a href="#" onclick="showCart()">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span id="cartBadge" class="badge" style="display: none;">0</span>
+                </a>
+                <a href="#" onclick="showAccount()">
+                    <i class="fas fa-user"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="categories-wrapper">
+        <div class="categories-container" id="categoriesContainer">
+            <!-- Categories will be loaded here -->
+        </div>
+    </div>
+
+    <div id="loadingSpinner" class="loading" style="display: none;">
+        <div class="spinner"></div>
+    </div>
+
+    <div class="products-container" id="productsContainer">
+        <!-- Products will be loaded here -->
+    </div>
+
+    <!-- Product Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Product Details</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body" id="productModalBody">
+                <!-- Product details loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Confirm Payment</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="paymentForm">
+                    <input type="hidden" id="payMerchantId">
+                    <input type="hidden" id="payProductId">
+                    <input type="hidden" id="payProductName">
+                    <input type="hidden" id="payAmount">
+                    
+                    <div class="form-group">
+                        <label>Your Full Name</label>
+                        <input type="text" id="customerName" required placeholder="Enter your name">
+                    </div>
+                    <div class="form-group">
+                        <label>Your Phone Number</label>
+                        <input type="tel" id="customerPhone" required placeholder="e.g., 0712345678">
+                    </div>
+                    <div class="form-group">
+                        <label>Delivery Address</label>
+                        <textarea id="deliveryAddress" rows="2" required placeholder="Enter your full address"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Amount Paid (USD)</label>
+                        <input type="number" id="paidAmount" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Transaction ID / M-PESA Code</label>
+                        <input type="text" id="transactionId" placeholder="Optional but recommended">
+                    </div>
+                    <button type="submit" class="btn-primary">✅ Confirm Payment & Notify Merchant</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Orders Modal -->
+    <div id="ordersModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📦 My Orders</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body" id="ordersList"></div>
+        </div>
+    </div>
+
+    <!-- Account Modal -->
+    <div id="accountModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>👤 My Account</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="accountLoginView">
+                    <h3>Track Your Orders</h3>
+                    <p>Enter your phone number to view your order history</p>
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" id="trackPhone" placeholder="0712345678">
+                    </div>
+                    <button onclick="trackOrdersByPhone()" class="btn-primary">View My Orders</button>
+                    <hr style="margin: 1rem 0;">
+                    <p style="text-align: center; color: #666;">No login required - just use your phone number!</p>
+                </div>
+                <div id="accountOrdersView" style="display: none;">
+                    <button onclick="backToLogin()" style="margin-bottom: 1rem;">← Back</button>
+                    <div id="userOrdersList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = '/api/customer';
+        let currentCategorySlug = null;
+        let currentProducts = [];
+        let categories = [{ id: null, name: 'All', slug: null, icon: '✨' }];
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            await loadCategories();
+            await loadProducts();
+            updateCartBadge();
+            setupEventListeners();
+        });
+
+        async function loadCategories() {
+            try {
+                const res = await fetch(`${API_URL}/categories`);
+                const data = await res.json();
+                if (data.success) {
+                    categories = [{ id: null, name: 'All', slug: null, icon: '✨' }, ...data.categories.map(cat => ({
+                        id: cat.id,
+                        name: cat.name,
+                        slug: cat.slug,
+                        icon: cat.icon || '🛍'
+                    }))];
+                }
+            } catch (error) {
+                console.error('Failed to load categories:', error);
+            }
+
+            const container = document.getElementById('categoriesContainer');
+            container.innerHTML = categories.map(cat => `
+                <a href="#" class="category-link ${currentCategorySlug === cat.slug ? 'active' : ''}" data-category="${cat.slug || ''}">
+                    ${cat.icon} ${cat.name}
+                </a>
+            `).join('');
+
+            document.querySelectorAll('.category-link').forEach(link => {
+                link.addEventListener('click', async (e) => {
+                    e.preventDefault();
+                    const catSlug = link.dataset.category || null;
+                    currentCategorySlug = catSlug || null;
+                    document.querySelectorAll('.category-link').forEach(l => l.classList.remove('active'));
+                    link.classList.add('active');
+                    await loadProducts();
+                });
+            });
+        }
+
+        async function loadProducts() {
+            showLoading(true);
+            try {
+                const searchTerm = document.getElementById('searchInput').value.trim();
+                const params = new URLSearchParams();
+                if (currentCategorySlug) params.append('category', currentCategorySlug);
+                if (searchTerm) params.append('search', searchTerm);
+
+                const res = await fetch(`${API_URL}/products?${params.toString()}`);
+                const data = await res.json();
+                if (data.success) {
+                    currentProducts = data.products;
+                } else {
+                    currentProducts = [];
+                }
+                displayProducts(currentProducts);
+            } catch (error) {
+                console.error('Failed to load products:', error);
+                document.getElementById('productsContainer').innerHTML = '<div style="text-align: center; padding: 3rem;">Unable to load products</div>';
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        function displayProducts(products) {
+            const container = document.getElementById('productsContainer');
+            if (!products || products.length === 0) {
+                container.innerHTML = '<div style="text-align: center; padding: 3rem;">No products found</div>';
+                return;
+            }
+
+            container.innerHTML = products.map(product => `
+                <div class="product-card" onclick="showProduct(${product.id})">
+                    <div class="product-image-wrapper">
+                        <img src="${product.image_url || 'https://via.placeholder.com/300'}" alt="${product.name}" class="product-image" onerror="this.src='https://via.placeholder.com/300'">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">${product.name}</div>
+                        <div class="product-price">$${product.price.toFixed(2)}</div>
+                        <div class="product-shop">🏪 ${product.shop_name}</div>
+                        <div class="product-rating">${generateStars(product.merchant_rating || 0)}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function generateStars(rating) {
+            const full = Math.floor(rating);
+            const half = rating % 1 >= 0.5;
+            let stars = '';
+            for (let i = 0; i < full; i++) stars += '★';
+            if (half) stars += '½';
+            for (let i = 0; i < 5 - full - (half ? 1 : 0); i++) stars += '☆';
+            return stars;
+        }
+
+        async function showProduct(productId) {
+            const product = currentProducts.find(p => p.id === productId) || await fetchProduct(productId);
+            if (!product) return;
+
+            const modalBody = document.getElementById('productModalBody');
+            modalBody.innerHTML = `
+                <div class="product-detail-grid">
+                    <div>
+                        <img src="${product.image_url || 'https://via.placeholder.com/400'}" class="detail-image" onerror="this.src='https://via.placeholder.com/400'">
+                    </div>
+                    <div>
+                        <h1>${product.name}</h1>
+                        <div class="product-rating" style="font-size: 1rem;">${generateStars(product.merchant_rating || 0)} (${(product.merchant_rating || 0).toFixed(1)})</div>
+                        <div class="product-price" style="font-size: 1.8rem;">$${product.price.toFixed(2)}</div>
+                        <p>${product.description || ''}</p>
+                        <div class="merchant-card">
+                            <div class="merchant-name">🏪 ${product.shop_name}</div>
+                            <div class="merchant-rating">${generateStars(product.merchant_rating || 0)} Merchant Rating</div>
+                            <div class="contact-row">
+                                <a href="https://wa.me/${product.whatsapp || product.merchant_phone || ''}" target="_blank" class="whatsapp-btn"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                                <a href="https://instagram.com/${product.instagram || ''}" target="_blank" class="instagram-btn"><i class="fab fa-instagram"></i> Instagram</a>
+                                <a href="tel:${product.merchant_phone || ''}" class="call-btn"><i class="fas fa-phone"></i> Call</a>
+                            </div>
+                        </div>
+                        <div class="payment-section">
+                            <h3>💰 Payment Information</h3>
+                            <p>Pay to this number: <span class="payment-number">${product.merchant_phone || 'N/A'}</span></p>
+                            <p style="font-size: 0.9rem; margin-top: 0.5rem;">Reference: Product #${product.id} - ${product.name}</p>
+                            <button onclick="openPaymentModal(${product.merchant_id}, ${product.id}, '${product.name.replace(/'/g, "\\'")}', ${product.price})" class="btn-primary" style="margin-top: 1rem;">
+                                💳 I Have Made the Payment
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('productModal').style.display = 'block';
+        }
+
+        async function fetchProduct(productId) {
+            try {
+                const res = await fetch(`${API_URL}/products/${productId}`);
+                const data = await res.json();
+                if (data.success) {
+                    return data.product;
+                }
+            } catch (error) {
+                console.error('Failed to fetch product:', error);
+            }
+            return null;
+        }
+
+        function openPaymentModal(merchantId, productId, productName, price) {
+            document.getElementById('payMerchantId').value = merchantId;
+            document.getElementById('payProductId').value = productId;
+            document.getElementById('payProductName').value = productName;
+            document.getElementById('payAmount').value = price;
+            document.getElementById('paidAmount').value = price;
+            document.getElementById('paymentModal').style.display = 'block';
+            document.getElementById('productModal').style.display = 'none';
+        }
+
+        document.getElementById('paymentForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const productId = parseInt(document.getElementById('payProductId').value, 10);
+            const payload = {
+                product_id: productId,
+                customer_name: document.getElementById('customerName').value,
+                customer_phone: document.getElementById('customerPhone').value,
+                delivery_address: document.getElementById('deliveryAddress').value,
+                quantity: 1,
+                notes: `Payment confirmation for ${document.getElementById('payProductName').value}. Transaction: ${document.getElementById('transactionId').value}`
+            };
+
+            try {
+                const res = await fetch(`${API_URL}/orders`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                if (!data.success) {
+                    throw new Error(data.message || 'Order failed');
+                }
+
+                alert(`✅ Order placed successfully!\nOrder #: ${data.order.order_number || data.order.id}`);
+                document.getElementById('paymentModal').style.display = 'none';
+                document.getElementById('paymentForm').reset();
+            } catch (error) {
+                console.error('Order creation failed:', error);
+                alert('Failed to place order. Please try again.');
+            }
+        });
+
+        async function showOrders() {
+            const phone = prompt('Enter your phone number to view your orders:');
+            if (!phone) return;
+
+            try {
+                const res = await fetch(`${API_URL}/orders?phone=${encodeURIComponent(phone)}`);
+                const data = await res.json();
+                const ordersList = document.getElementById('ordersList');
+                if (!data.success || data.orders.length === 0) {
+                    ordersList.innerHTML = '<p style="text-align: center;">No orders found for this phone number</p>';
+                } else {
+                    ordersList.innerHTML = data.orders.map(order => `
+                        <div style="border: 1px solid #eee; border-radius: 12px; padding: 1rem; margin-bottom: 1rem;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <strong>Order #: ${order.order_number || order.id}</strong>
+                                <span class="order-status-badge" style="background: ${getStatusColor(order.delivery_status)}; padding: 4px 12px; border-radius: 20px; color: white; font-size: 0.8rem;">${order.delivery_status}</span>
+                            </div>
+                            <p><strong>Product:</strong> ${order.product_name}</p>
+                            <p><strong>Amount:</strong> $${order.total_amount.toFixed(2)}</p>
+                            <p><strong>Date:</strong> ${new Date(order.created_at).toLocaleString()}</p>
+                            <p><strong>Delivery Address:</strong> ${order.delivery_address}</p>
+                            <div class="order-status-tracker" style="margin-top: 1rem;">
+                                <div class="status-step ${getStatusClass(order.delivery_status, 'pending')}">
+                                    <div class="status-icon">📝</div>
+                                    <div class="status-label">Pending</div>
+                                </div>
+                                <div class="status-step ${getStatusClass(order.delivery_status, 'processing')}">
+                                    <div class="status-icon">⚙️</div>
+                                    <div class="status-label">Processing</div>
+                                </div>
+                                <div class="status-step ${getStatusClass(order.delivery_status, 'shipped')}">
+                                    <div class="status-icon">🚚</div>
+                                    <div class="status-label">Shipped</div>
+                                </div>
+                                <div class="status-step ${getStatusClass(order.delivery_status, 'delivered')}">
+                                    <div class="status-icon">✅</div>
+                                    <div class="status-label">Delivered</div>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+                document.getElementById('ordersModal').style.display = 'block';
+            } catch (error) {
+                console.error('Failed to load orders:', error);
+                alert('Could not load orders. Please try again later.');
+            }
+        }
+
+        function getStatusColor(status) {
+            const colors = { pending: '#ffc107', processing: '#17a2b8', shipped: '#007bff', delivered: '#28a745' };
+            return colors[status] || '#6c757d';
+        }
+
+        function getStatusClass(orderStatus, stepStatus) {
+            const steps = ['pending', 'processing', 'shipped', 'delivered'];
+            const orderIndex = steps.indexOf(orderStatus);
+            const stepIndex = steps.indexOf(stepStatus);
+            if (stepIndex < orderIndex) return 'completed';
+            if (stepIndex === orderIndex) return 'active';
+            return '';
+        }
+
+        function showAccount() {
+            document.getElementById('accountModal').style.display = 'block';
+        }
+
+        async function trackOrdersByPhone() {
+            const phone = document.getElementById('trackPhone').value;
+            if (!phone) {
+                alert('Please enter your phone number');
+                return;
+            }
+            try {
+                const res = await fetch(`${API_URL}/orders?phone=${encodeURIComponent(phone)}`);
+                const data = await res.json();
+                const ordersDiv = document.getElementById('userOrdersList');
+                if (!data.success || data.orders.length === 0) {
+                    ordersDiv.innerHTML = '<p style="text-align: center;">No orders found for this phone number</p>';
+                } else {
+                    ordersDiv.innerHTML = data.orders.map(order => `
+                        <div style="border: 1px solid #eee; border-radius: 12px; padding: 1rem; margin-bottom: 1rem;">
+                            <div style="display: flex; justify-content: space-between;">
+                                <strong>Order #: ${order.order_number || order.id}</strong>
+                                <span style="background: ${getStatusColor(order.delivery_status)}; padding: 4px 12px; border-radius: 20px; color: white;">${order.delivery_status}</span>
+                            </div>
+                            <p>${order.product_name} - $${order.total_amount.toFixed(2)}</p>
+                            <p>${new Date(order.created_at).toLocaleString()}</p>
+                        </div>
+                    `).join('');
+                }
+                document.getElementById('accountLoginView').style.display = 'none';
+                document.getElementById('accountOrdersView').style.display = 'block';
+            } catch (error) {
+                console.error('Failed to load tracked orders:', error);
+                alert('Unable to fetch orders. Please try again.');
+            }
+        }
+
+        function backToLogin() {
+            document.getElementById('accountLoginView').style.display = 'block';
+            document.getElementById('accountOrdersView').style.display = 'none';
+            document.getElementById('trackPhone').value = '';
+        }
+
+        function reportMerchant(merchantId) {
+            if (confirm('Report this merchant for inappropriate behavior? This will block them from contacting you.')) {
+                const blockedMerchants = JSON.parse(localStorage.getItem('blockedMerchants') || '[]');
+                if (!blockedMerchants.includes(merchantId)) {
+                    blockedMerchants.push(merchantId);
+                    localStorage.setItem('blockedMerchants', JSON.stringify(blockedMerchants));
+                    alert('Merchant has been reported and blocked. You will no longer see their products.');
+                    loadProducts();
+                }
+            }
+        }
+
+        function toggleWishlist(productId) {
+            let wishlist = JSON.parse(localStorage.getItem('wishlist') || '[]');
+            if (wishlist.includes(productId)) {
+                wishlist = wishlist.filter(id => id !== productId);
+                showToast('Removed from wishlist');
+            } else {
+                wishlist.push(productId);
+                showToast('Added to wishlist');
+            }
+            localStorage.setItem('wishlist', JSON.stringify(wishlist));
+        }
+
+        function showCart() {
+            const cartItems = JSON.parse(localStorage.getItem('cart') || '[]');
+            if (cartItems.length === 0) {
+                alert('Your cart is empty');
+                return;
+            }
+            let total = 0;
+            let message = '🛒 Your Cart:\n\n';
+            cartItems.forEach(item => {
+                total += item.price * item.quantity;
+                message += `${item.name} x${item.quantity} = $${(item.price * item.quantity).toFixed(2)}\n`;
+            });
+            message += `\nTotal: $${total.toFixed(2)}\n\nProceed to checkout?`;
+            if (confirm(message)) {
+                const phone = prompt('Enter your phone number to continue:');
+                if (phone) {
+                    alert('Proceed to payment. We will contact you shortly.');
+                }
+            }
+        }
+
+        function updateCartBadge() {
+            const cartItems = JSON.parse(localStorage.getItem('cart') || '[]');
+            const count = cartItems.reduce((sum, item) => sum + item.quantity, 0);
+            const badge = document.getElementById('cartBadge');
+            if (count > 0) {
+                badge.textContent = count;
+                badge.style.display = 'inline';
+            } else {
+                badge.style.display = 'none';
+            }
+        }
+
+        function showLoading(show) {
+            document.getElementById('loadingSpinner').style.display = show ? 'flex' : 'none';
+        }
+
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        function setupEventListeners() {
+            document.getElementById('searchInput').addEventListener('input', () => loadProducts());
+            document.querySelectorAll('.close').forEach(close => {
+                close.onclick = function() {
+                    document.querySelectorAll('.modal').forEach(modal => modal.style.display = 'none');
+                };
+            });
+            window.onclick = function(event) {
+                if (event.target.classList.contains('modal')) {
+                    event.target.style.display = 'none';
+                }
+            };
+        }
+    </script>
+</body>
+</html>

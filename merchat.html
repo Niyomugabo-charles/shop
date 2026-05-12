@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merchant Dashboard - FashionHub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%);
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 260px;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            overflow-y: auto;
+            z-index: 100;
+        }
+
+        .sidebar-header {
+            text-align: center;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            margin-bottom: 1.5rem;
+        }
+
+        .sidebar-header h2 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .shop-name {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .nav-item {
+            padding: 0.8rem 1rem;
+            margin: 0.5rem 0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background: linear-gradient(90deg, rgba(0,255,0,0.2) 0%, rgba(255,140,0,0.2) 100%);
+            border-left: 3px solid #00ff00;
+        }
+
+        .nav-item i {
+            width: 24px;
+            color: #ff8c00;
+        }
+
+        .nav-item.active i {
+            color: #00ff00;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 260px;
+            padding: 1.5rem;
+        }
+
+        /* Header */
+        .top-bar {
+            background: linear-gradient(135deg, #1f1f1f 0%, #2d2d2d 100%);
+            border-radius: 12px;
+            padding: 1rem 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.1);
+            border: 1px solid rgba(102, 126, 234, 0.2);
+        }
+
+        .page-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            background: linear-gradient(90deg, #00ff00 0%, #ff8c00 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .merchant-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .merchant-info span {
+            color: #00ff00;
+            font-weight: 500;
+        }
+
+        .logout-btn {
+            background: linear-gradient(135deg, #ff4444 0%, #cc0000 100%);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .logout-btn:hover {
+            box-shadow: 0 4px 15px rgba(255, 68, 68, 0.4);
+        }
+
+        /* Status Badges */
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .status-pending { background: rgba(255, 193, 7, 0.2); color: #ffc107; border: 1px solid #ffc107; }
+        .status-confirmed { background: rgba(23, 162, 184, 0.2); color: #17a2b8; border: 1px solid #17a2b8; }
+        .status-processing { background: rgba(0, 123, 255, 0.2); color: #007bff; border: 1px solid #007bff; }
+        .status-shipped { background: rgba(111, 66, 193, 0.2); color: #6f42c1; border: 1px solid #6f42c1; }
+        .status-delivered { background: rgba(40, 167, 69, 0.2); color: #28a745; border: 1px solid #28a745; }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #1f1f1f 0%, #2a2a2a 100%);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s;
+            border: 1px solid rgba(255, 140, 0, 0.2);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+            border-color: rgba(102, 126, 234, 0.5);
+        }
+
+        .stat-icon {
+            font-size: 2rem;
+            background: linear-gradient(135deg, #00ff00 0%, #ff8c00 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            background: linear-gradient(90deg, #00ff00 0%, #ff8c00 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            color: #aaa;
+            font-size: 0.9rem;
+            margin-top: 0.25rem;
+        }
+
+        /* Cards */
+        .card {
+            background: linear-gradient(135deg, #1f1f1f 0%, #2a2a2a 100%);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 140, 0, 0.2);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid rgba(255, 140, 0, 0.3);
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            background: linear-gradient(90deg, #00ff00 0%, #ff8c00 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Table */
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            color: #e0e0e0;
+        }
+
+        th {
+            background: linear-gradient(135deg, rgba(0,255,0,0.1) 0%, rgba(255,140,0,0.1) 100%);
+            font-weight: 600;
+            color: #00ff00;
+        }
+
+        tr:hover {
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        .product-image {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 140, 0, 0.3);
+        }
+
+        .btn {
+            padding: 0.4rem 0.8rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            margin: 0 0.25rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #00ff00 0%, #00cc00 100%);
+            color: #000;
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 4px 15px rgba(0, 255, 0, 0.4);
+        }
+
+        .btn-edit {
+            background: linear-gradient(135deg, #ff8c00 0%, #ff6600 100%);
+            color: white;
+        }
+
+        .btn-delete {
+            background: linear-gradient(135deg, #ff4444 0%, #cc0000 100%);
+            color: white;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #00ff00 0%, #00cc00 100%);
+            color: #000;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1f1f1f 0%, #2a2a2a 100%);
+            max-width: 600px;
+            margin: 3rem auto;
+            border-radius: 16px;
+            animation: slideIn 0.3s;
+            border: 1px solid rgba(255, 140, 0, 0.3);
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid rgba(255, 140, 0, 0.3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            color: #00ff00;
+        }
+
+        .close {
+            color: #ff8c00;
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close:hover {
+            color: #00ff00;
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #ff8c00;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid rgba(255, 140, 0, 0.3);
+            border-radius: 8px;
+            font-size: 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            color: #e0e0e0;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #00ff00;
+            box-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
+        }
+
+        .form-group select {
+            color: #e0e0e0;
+        }
+
+        .form-group select option {
+            background: #1a1a1a;
+            color: #e0e0e0;
+        }
+
+        /* Status Badges */
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .status-pending { background: rgba(255, 193, 7, 0.2); color: #ffc107; border: 1px solid #ffc107; }
+        .status-confirmed { background: rgba(0, 255, 255, 0.2); color: #00ffff; border: 1px solid #00ffff; }
+        .status-processing { background: rgba(0, 123, 255, 0.2); color: #007bff; border: 1px solid #007bff; }
+        .status-shipped { background: rgba(255, 140, 0, 0.2); color: #ff8c00; border: 1px solid #ff8c00; }
+        .status-delivered { background: rgba(0, 255, 0, 0.2); color: #00ff00; border: 1px solid #00ff00; }
+
+        .status-select {
+            padding: 0.25rem 0.5rem;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 140, 0, 0.3);
+            background: rgba(0, 0, 0, 0.3);
+            color: #e0e0e0;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s;
+            }
+            .sidebar.open {
+                transform: translateX(0);
+            }
+            .main-content {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h2><i class="fas fa-store"></i> Merchant Hub</h2>
+            <div class="shop-name" id="shopName">Loading...</div>
+        </div>
+        <div class="nav-menu">
+            <div class="nav-item active" onclick="showSection('dashboard', event)">
+                <i class="fas fa-tachometer-alt"></i> Dashboard
+            </div>
+            <div class="nav-item" onclick="showSection('products', event)">
+                <i class="fas fa-box"></i> Products
+            </div>
+            <div class="nav-item" onclick="showSection('orders', event)">
+                <i class="fas fa-shopping-cart"></i> Orders
+            </div>
+            <div class="nav-item" onclick="showSection('messages', event)">
+                <i class="fas fa-envelope"></i> Messages
+                <span id="unreadBadge" style="background: red; color: white; border-radius: 50%; padding: 2px 6px; font-size: 0.7rem; margin-left: auto;"></span>
+            </div>
+            <div class="nav-item" onclick="showSection('payments', event)">
+                <i class="fas fa-credit-card"></i> Payments
+            </div>
+            <div class="nav-item" onclick="showSection('profile', event)">
+                <i class="fas fa-user"></i> Profile
+            </div>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="top-bar">
+            <div class="page-title" id="pageTitle">Dashboard</div>
+            <div class="merchant-info">
+                <span id="merchantEmail"></span>
+                <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+        </div>
+
+        <!-- Dashboard Section -->
+        <div id="dashboardSection">
+            <div class="stats-grid" id="statsGrid">
+                <!-- Stats will be loaded here -->
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Recent Orders</div>
+                </div>
+                <div id="recentOrdersTable"></div>
+            </div>
+        </div>
+
+        <!-- Products Section -->
+        <div id="productsSection" style="display: none;">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">My Products</div>
+                    <button class="btn btn-primary" onclick="showAddProductModal()"><i class="fas fa-plus"></i> Add Product</button>
+                </div>
+                <div id="productsTable"></div>
+            </div>
+        </div>
+
+        <!-- Orders Section -->
+        <div id="ordersSection" style="display: none;">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">All Orders</div>
+                </div>
+                <div id="ordersTable"></div>
+            </div>
+        </div>
+
+        <!-- Messages Section -->
+        <div id="messagesSection" style="display: none;">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Customer Messages</div>
+                </div>
+                <div id="messagesTable"></div>
+            </div>
+        </div>
+
+        <!-- Payments Section -->
+        <div id="paymentsSection" style="display: none;">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Payment History</div>
+                </div>
+                <div id="paymentsTable"></div>
+            </div>
+        </div>
+
+        <!-- Profile Section -->
+        <div id="profileSection" style="display: none;">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Shop Profile</div>
+                </div>
+                <form id="profileForm">
+                    <div class="form-group">
+                        <label>Shop Name</label>
+                        <input type="text" id="shopNameInput" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Owner Name</label>
+                        <input type="text" id="ownerName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <input type="tel" id="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label>WhatsApp Number</label>
+                        <input type="tel" id="whatsapp" placeholder="e.g., 254712345678">
+                    </div>
+                    <div class="form-group">
+                        <label>Instagram Username</label>
+                        <input type="text" id="instagram" placeholder="username">
+                    </div>
+                    <div class="form-group">
+                        <label>Shop Address</label>
+                        <textarea id="address" rows="2"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Update Profile</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Product Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Add Product</h3>
+                <span class="close" onclick="closeModal('productModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="productForm" enctype="multipart/form-data">
+                    <input type="hidden" id="productId">
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="categoryId" required>
+                            <option value="">Select Category</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Product Name</label>
+                        <input type="text" id="productName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Price ($)</label>
+                        <input type="number" id="productPrice" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Original Price ($)</label>
+                        <input type="number" id="originalPrice" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label>Discount (%)</label>
+                        <input type="number" id="discount" step="1" min="0" max="100">
+                    </div>
+                    <div class="form-group">
+                        <label>Stock Quantity</label>
+                        <input type="number" id="stock" value="1" min="1">
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea id="productDescription" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Product Image</label>
+                        <input type="file" id="productImage" name="image" accept="image/*">
+                        <div id="currentImagePreview" style="margin-top: 10px;"></div>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Save Product</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = '/api/merchant';
+        const CUSTOMER_API_URL = '/api/customer';
+        let currentMerchant = null;
+        let merchantToken = null;
+        let products = [];
+        let orders = [];
+        let messages = [];
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            checkAuth();
+            await loadCategories();
+            await showSection('dashboard');
+        });
+
+        function getHeaders(contentType = 'application/json') {
+            const headers = { Authorization: `Bearer ${merchantToken}` };
+            if (contentType) headers['Content-Type'] = contentType;
+            return headers;
+        }
+
+        function checkAuth() {
+            merchantToken = localStorage.getItem('merchantToken');
+            const merchant = localStorage.getItem('merchant');
+            if (!merchantToken || !merchant) {
+                window.location.href = 'login.html';
+                return;
+            }
+            currentMerchant = JSON.parse(merchant);
+            document.getElementById('shopName').textContent = currentMerchant.shop_name;
+            document.getElementById('merchantEmail').textContent = currentMerchant.email;
+        }
+
+        async function showSection(section, evt) {
+            document.querySelectorAll('[id$="Section"]').forEach(el => el.style.display = 'none');
+            const sectionElement = document.getElementById(`${section}Section`);
+            if (sectionElement) sectionElement.style.display = 'block';
+            document.getElementById('pageTitle').textContent = section.charAt(0).toUpperCase() + section.slice(1);
+
+            if (evt) {
+                const navItem = evt.currentTarget?.closest('.nav-item') || evt.target.closest('.nav-item');
+                document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+                if (navItem) navItem.classList.add('active');
+            }
+
+            if (section === 'dashboard') await loadDashboard();
+            if (section === 'products') await loadProducts();
+            if (section === 'orders') await loadOrders();
+            if (section === 'messages') await loadMessages();
+            if (section === 'payments') await loadPayments();
+            if (section === 'profile') await loadProfile();
+        }
+
+        async function loadDashboard() {
+            try {
+                const res = await fetch(`${API_URL}/dashboard`, { headers: getHeaders() });
+                const data = await res.json();
+                if (!data.success) throw new Error(data.message || 'Failed to load dashboard');
+
+                orders = data.data.recentOrders || [];
+
+                document.getElementById('statsGrid').innerHTML = `
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-box"></i></div>
+                        <div class="stat-value">${data.data.totalProducts}</div>
+                        <div class="stat-label">Total Products</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-shopping-cart"></i></div>
+                        <div class="stat-value">${data.data.totalOrders}</div>
+                        <div class="stat-label">Total Orders</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-dollar-sign"></i></div>
+                        <div class="stat-value">$${(data.data.totalRevenue || 0).toFixed(2)}</div>
+                        <div class="stat-label">Total Revenue</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                        <div class="stat-value">${data.data.pendingOrders}</div>
+                        <div class="stat-label">Pending Orders</div>
+                    </div>
+                `;
+
+                if (orders.length > 0) {
+                    document.getElementById('recentOrdersTable').innerHTML = `
+                        <div class="table-responsive">
+                            <table>
+                                <thead>
+                                    <tr><th>Order #</th><th>Customer</th><th>Product</th><th>Amount</th><th>Status</th><th>Date</th></tr>
+                                </thead>
+                                <tbody>
+                                    ${orders.map(order => `
+                                        <tr>
+                                            <td>${order.order_number || order.id}</td>
+                                            <td>${order.customer_name}</td>
+                                            <td>${order.product_name}</td>
+                                            <td>$${order.total_amount?.toFixed(2) || order.amount?.toFixed(2) || 0}</td>
+                                            <td><span class="status-badge status-${order.delivery_status}">${order.delivery_status}</span></td>
+                                            <td>${new Date(order.created_at).toLocaleDateString()}</td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    `;
+                } else {
+                    document.getElementById('recentOrdersTable').innerHTML = '<p style="text-align: center; padding: 2rem; color: #00ff00;">No orders yet</p>';
+                }
+            } catch (error) {
+                console.error('Dashboard error:', error);
+                document.getElementById('statsGrid').innerHTML = '<p style="text-align: center; padding: 2rem; color: #ff8c00;">Unable to load dashboard.</p>';
+                document.getElementById('recentOrdersTable').innerHTML = '<p style="text-align: center; padding: 2rem; color: #ff8c00;">Unable to load recent orders.</p>';
+            }
+        }
+
+        async function loadCategories() {
+            try {
+                const res = await fetch(`${CUSTOMER_API_URL}/categories`);
+                const data = await res.json();
+                if (!data.success) throw new Error(data.message || 'Failed to load categories');
+
+                const select = document.getElementById('categoryId');
+                select.innerHTML = '<option value="">Select Category</option>' + data.categories.map(cat => `<option value="${cat.id}">${cat.name}</option>`).join('');
+            } catch (error) {
+                console.error('Load messages error:', error);
+                document.getElementById('messagesTable').innerHTML = '<p style="text-align: center; padding: 2rem; color: #ff8c00;">No messages yet</p>';
+            }
+        }
+
+        async function loadProducts() {
+            try {
+                const res = await fetch(`${API_URL}/products`, { headers: getHeaders() });
+                const data = await res.json();
+                if (!data.success) throw new Error(data.message || 'Failed to load products');
+                products = data.products;
+                renderProductsTable();
+            } catch (error) {
+                console.error('Load products error:', error);
+                document.getElementById('productsTable').innerHTML = '<p style="text-align:center; padding:2rem; color: #ff8c00;">Unable to load products.</p>';
+            }
+        }
+
+        function renderProductsTable() {
+            if (!products.length) {
+                document.getElementById('productsTable').innerHTML = '<p style="text-align: center; padding: 2rem; color: #00ff00; font-weight: 500;">No products yet. Click "Add Product" to get started.</p>';
+                return;
+            }
+
+            document.getElementById('productsTable').innerHTML = `
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr><th>Image</th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Actions</th></tr>
+                        </thead>
+                        <tbody>
+                            ${products.map(product => `
+                                <tr>
+                                    <td><img src="${product.image_url || 'https://via.placeholder.com/50'}" class="product-image" onerror="this.src='https://via.placeholder.com/50'"></td>
+                                    <td>${product.name}</td>
+                                    <td>${product.category_name || 'Uncategorized'}</td>
+                                    <td>$${product.price.toFixed(2)}</td>
+                                    <td>${product.stock}</td>
+                                    <td>
+                                        <button class="btn btn-edit" onclick="editProduct(${product.id})"><i class="fas fa-edit"></i> Edit</button>
+                                        <button class="btn btn-delete" onclick="deleteProduct(${product.id})"><i class="fas fa-trash"></i> Delete</button>
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        function showAddProductModal() {
+            document.getElementById('modalTitle').textContent = 'Add Product';
+            document.getElementById('productForm').reset();
+            document.getElementById('productId').value = '';
+            document.getElementById('currentImagePreview').innerHTML = '';
+            document.getElementById('productModal').style.display = 'block';
+        }
+
+        function editProduct(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            document.getElementById('modalTitle').textContent = 'Edit Product';
+            document.getElementById('productId').value = product.id;
+            document.getElementById('categoryId').value = product.category_id;
+            document.getElementById('productName').value = product.name;
+            document.getElementById('productPrice').value = product.price;
+            document.getElementById('originalPrice').value = product.compare_price || '';
+            document.getElementById('discount').value = product.discount_percent || '';
+            document.getElementById('stock').value = product.stock;
+            document.getElementById('productDescription').value = product.description || '';
+            document.getElementById('currentImagePreview').innerHTML = product.image_url ? `<img src="${product.image_url}" style="width: 100px; border-radius: 8px;">` : '';
+            document.getElementById('productModal').style.display = 'block';
+        }
+
+        document.getElementById('productForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const productId = document.getElementById('productId').value;
+            const formData = new FormData();
+            formData.append('name', document.getElementById('productName').value);
+            formData.append('description', document.getElementById('productDescription').value);
+            formData.append('price', document.getElementById('productPrice').value);
+            formData.append('compare_price', document.getElementById('originalPrice').value || '');
+            formData.append('category_id', document.getElementById('categoryId').value);
+            formData.append('stock', document.getElementById('stock').value);
+            const file = document.getElementById('productImage').files[0];
+            if (file) formData.append('image', file);
+
+            try {
+                const endpoint = productId ? `${API_URL}/products/${productId}` : `${API_URL}/products`;
+                const method = productId ? 'PUT' : 'POST';
+                const res = await fetch(endpoint, {
+                    method,
+                    headers: { Authorization: `Bearer ${merchantToken}` },
+                    body: formData
+                });
+                const data = await res.json();
+                if (!data.success) throw new Error(data.message || 'Failed to save product');
+                showToast(data.message || 'Product saved');
+                document.getElementById('productModal').style.display = 'none';
+                await showSection('products');
+            } catch (error) {
+                console.error('Save product error:', error);
+                showToast('Could not save product');
+            }
+        });
+
+        async function deleteProduct(productId) {
+            if (!confirm('Are you sure you want to delete this product?')) return;
+            try {
+                const res = await fetch(`${API_URL}/products/${productId}`, {
+                    method: 'DELETE',
+                    headers: getHeaders()
+                });
+                const data = await res.json();
+                if (!data.success) throw new Error(data.message || 'Failed to delete product');
+                showToast(data.message || 'Product deleted');
+                await loadProducts();
+            } catch (error) {
+                console.error('Delete product error:', error);
+                showToast('Could not delete product');
+            }
+        }
+
+        async function loadOrders() {
+            try {
+                const res = await fetch(`${API_URL}/orders`, { headers: getHeaders() });
+                const data = await res.json();
+                if (!data.success) throw new Error(data.message || 'Failed to load orders');
+                orders = data.orders;
+                renderOrdersTable();
+            } catch (error) {
+                console.error('Load orders error:', error);
+                document.getElementById('ordersTable').innerHTML = '<p style="text-align: center; padding: 2rem; color: #00ff00;">No orders yet</p>';
+            }
+        }
+
+        function renderOrdersTable() {
+            if (!orders.length) {
+                document.getElementById('ordersTable').innerHTML = '<p style="text-align: center; padding: 2rem; color: #00ff00;">No orders yet</p>';
+                return;
+            }
+
+            document.getElementById('ordersTable').innerHTML = `
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr><th>Order #</th><th>Customer</th><th>Phone</th><th>Product</th><th>Amount</th><th>Payment</th><th>Delivery</th><th>Action</th></tr>
+                        </thead>
+                        <tbody>
+                            ${orders.map(order => `
+                                <tr>
+                                    <td>${order.order_number || order.id}</td>
+                                    <td>${order.customer_name}</td>
+                                    <td>${order.customer_phone}</td>
+                                    <td>${order.product_name}</td>
+                                    <td>$${order.total_amount?.toFixed(2) || order.amount?.toFixed(2) || 0}</td>
+                                    <td><span class="status-badge status-${order.payment_status}">${order.payment_status}</span></td>
+                                    <td>
+                                        <select class="status-select" onchange="updateOrderStatus(${order.id}, this.value)">
+                                            <option value="pending" ${order.delivery_status === 'pending' ? 'selected' : ''}>Pending</option>
+                                            <option value="processing" ${order.delivery_status === 'processing' ? 'selected' : ''}>Processing</option>
+                                            <option value="shipped" ${order.delivery_status === 'shipped' ? 'selected' : ''}>Shipped</option>
+                                            <option value="delivered" ${order.delivery_status === 'delivered' ? 'selected' : ''}>Delivered</option>
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <a href="tel:${order.customer_phone}" class="btn btn-primary"><i class="fas fa-phone"></i> Call</a>
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        async function updateOrderStatus(orderId, newStatus) {
+            try {
+                const res = await fetch(`${API_URL}/orders/${orderId}/status`, {
+                    method: 'PUT',
+                    headers: getHeaders(),
+                    body: JSON.stringify({ delivery_status: newStatus })
+                });
+                const data = await res.json();
+                if (!data.success) throw new Error(data.message || 'Failed to update order');
+                showToast(data.message || 'Order updated');
+                await loadOrders();
+                await loadDashboard();
+            } catch (error) {
+                console.error('Update order error:', error);
+                showToast('Could not update order');
+            }
+        }
+
+        async function loadMessages() {
+            try {
+                const res = await fetch(`${API_URL}/messages`, { headers: getHeaders() });
+                const data = await res.json();
+                if (!data.success) throw new Error(data.message || 'Failed to load messages');
+                messages = data.messages;
+                renderMessagesTable();
+            } catch (error) {
+                console.error('Load messages error:', error);
+                document.getElementById('messagesTable').innerHTML = '<p style="text-align: center; padding: 2rem; color: #00ff00;">No messages yet</p>';
+            }
+        }
+
+        function renderMessagesTable() {
+            if (!messages.length) {
+                document.getElementById('messagesTable').innerHTML = '<p style="text-align: center; padding: 2rem; color: #00ff00;">No messages yet</p>';
+                return;
+            }
+
+            document.getElementById('messagesTable').innerHTML = `
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr><th>Customer</th><th>Phone</th><th>Message</th><th>Date</th><th>Action</th></tr>
+                        </thead>
+                        <tbody>
+                            ${messages.map(msg => `
+                                <tr>
+                                    <td>${msg.customer_name}</td>
+                                    <td>${msg.customer_phone}</td>
+                                    <td>${msg.message}</td>
+                                    <td>${new Date(msg.created_at).toLocaleString()}</td>
+                                    <td>
+                                        <a href="https://wa.me/${msg.customer_phone}" target="_blank" class="btn btn-success"><i class="fab fa-whatsapp"></i> Reply</a>
+                                        <a href="tel:${msg.customer_phone}" class="btn btn-primary"><i class="fas fa-phone"></i> Call</a>
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        async function loadPayments() {
+            try {
+                const res = await fetch(`${API_URL}/payments`, { headers: getHeaders() });
+                const data = await res.json();
+                if (!data.success) throw new Error(data.message || 'Failed to load payments');
+                renderPaymentsTable(data.payments);
+            } catch (error) {
+                console.error('Load payments error:', error);
+                document.getElementById('paymentsTable').innerHTML = '<p style="text-align: center; padding: 2rem; color: #ff8c00;">No payment records yet</p>';
+            }
+        }
+
+        function renderPaymentsTable(payments) {
+            if (!payments.length) {
+                document.getElementById('paymentsTable').innerHTML = '<p style="text-align: center; padding: 2rem; color: #00ff00;">No payment records yet</p>';
+                return;
+            }
+
+            document.getElementById('paymentsTable').innerHTML = `
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr><th>Customer</th><th>Phone</th><th>Amount</th><th>Product</th><th>Transaction ID</th><th>Date</th></tr>
+                        </thead>
+                        <tbody>
+                            ${payments.map(payment => `
+                                <tr>
+                                    <td>${payment.customer_name}</td>
+                                    <td>${payment.customer_phone}</td>
+                                    <td>$${parseFloat(payment.amount).toFixed(2)}</td>
+                                    <td>${payment.product_name || ''}</td>
+                                    <td>${payment.transaction_id || 'N/A'}</td>
+                                    <td>${new Date(payment.payment_date).toLocaleString()}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        async function loadProfile() {
+            try {
+                const res = await fetch(`${API_URL}/profile`, { headers: getHeaders() });
+                const data = await res.json();
+                if (!data.success) throw new Error(data.message || 'Failed to load profile');
+                const merchant = data.merchant;
+                document.getElementById('shopNameInput').value = merchant.shop_name || '';
+                document.getElementById('ownerName').value = merchant.owner_name || '';
+                document.getElementById('email').value = merchant.email || '';
+                document.getElementById('phone').value = merchant.phone || '';
+                document.getElementById('whatsapp').value = merchant.whatsapp || '';
+                document.getElementById('instagram').value = merchant.instagram || '';
+                document.getElementById('address').value = merchant.address || '';
+            } catch (error) {
+                console.error('Load orders error:', error);
+                document.getElementById('ordersTable').innerHTML = '<p style="text-align: center; padding: 2rem; color: #ff8c00;">No orders yet</p>';
+            }
+        }
+
+        document.getElementById('profileForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            try {
+                const payload = {
+                    shop_name: document.getElementById('shopNameInput').value,
+                    owner_name: document.getElementById('ownerName').value,
+                    email: document.getElementById('email').value,
+                    phone: document.getElementById('phone').value,
+                    whatsapp: document.getElementById('whatsapp').value,
+                    instagram: document.getElementById('instagram').value,
+                    address: document.getElementById('address').value
+                };
+
+                const res = await fetch(`${API_URL}/profile`, {
+                    method: 'PUT',
+                    headers: getHeaders(),
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                if (!data.success) throw new Error(data.message || 'Failed to update profile');
+                showToast(data.message || 'Profile updated');
+                currentMerchant.shop_name = payload.shop_name;
+                localStorage.setItem('merchant', JSON.stringify(currentMerchant));
+                document.getElementById('shopName').textContent = currentMerchant.shop_name;
+            } catch (error) {
+                console.error('Update profile error:', error);
+                showToast('Could not update profile');
+            }
+        });
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.style.cssText = 'position: fixed; bottom: 20px; right: 20px; background: linear-gradient(135deg, #00ff00 0%, #00cc00 100%); color: #000; padding: 12px 24px; border-radius: 8px; z-index: 9999; font-weight: 600; animation: slideIn 0.3s; box-shadow: 0 4px 15px rgba(0, 255, 0, 0.3);';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        function logout() {
+            localStorage.removeItem('merchant');
+            localStorage.removeItem('merchantToken');
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+</html>
